@@ -1,0 +1,62 @@
+/* card-faces.css — the four tide suits told apart by colour AND shape, card bodies, backs */
+.card {
+  position: relative; flex: none; border-radius: 14px; color: #fff8e8; text-align: center;
+  border: 3px solid rgba(255, 248, 220, .9); box-shadow: 0 10px 24px rgba(0,0,0,.55);
+  display: flex; flex-direction: column; align-items: center; padding: 7px 6px 6px;
+  user-select: none; overflow: hidden;
+}
+.card::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(155deg, rgba(255,255,255,.28), transparent 42%, rgba(0,0,0,.28) 96%);
+}
+.tide-ember { background: linear-gradient(165deg, #c22e12, #7d1608 72%); }
+.tide-wave  { background: linear-gradient(165deg, #0d6fb8, #083d6e 72%); }
+.tide-grove { background: linear-gradient(165deg, #1e8a4c, #0c4d28 72%); }
+.tide-gloom { background: linear-gradient(165deg, #7a3fb8, #3c1a66 72%); }
+.card .cost-badge {
+  position: absolute; top: 5px; left: 5px; width: 34px; height: 34px; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 21px; font-weight: 900; color: #23180a;
+  background: radial-gradient(circle at 35% 30%, #fff6c8, #ffd23c 62%, #e89b12);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.card .suit-glyph { font-size: 44px; line-height: 1.05; text-shadow: 0 3px 8px rgba(0,0,0,.55); }
+.card .card-name { font-size: 15.5px; font-weight: 900; line-height: 1.12; min-height: 35px; display: flex; align-items: center; }
+.card .card-power { font-size: 30px; font-weight: 900; line-height: 1; text-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.card .card-text { font-size: 12.5px; font-weight: 700; line-height: 1.28; color: #fff3d0; }
+.card .key-hint {
+  position: absolute; bottom: 4px; right: 6px; z-index: 2; font-size: 11px; font-weight: 900;
+  background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.6); border-radius: 5px; padding: 1px 5px;
+}
+.hand-card { width: 140px; height: 198px; margin-left: -16px; cursor: pointer;
+  transition: transform .16s ease, filter .16s ease; animation: deal-in .45s ease backwards; }
+.hand-card:first-child { margin-left: 0; }
+.hand-card:hover, .hand-card.focused { transform: translateY(-22px) scale(1.06) rotate(-1deg); z-index: 5; filter: brightness(1.12); }
+.hand-card.unaffordable { filter: grayscale(.75) brightness(.62); cursor: not-allowed; }
+.hand-card.combo-glow { box-shadow: 0 0 0 3px #ffd23c, 0 0 26px 6px rgba(255, 210, 60, .75); }
+@keyframes deal-in { from { transform: translateY(70px) rotate(6deg); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.enemy-card-back {
+  width: 86px; height: 122px; margin-left: -22px; border-radius: 11px; flex: none;
+  border: 3px solid rgba(255, 220, 170, .85); box-shadow: 0 8px 18px rgba(0,0,0,.5);
+  display: flex; align-items: center; justify-content: center; font-size: 38px; color: #ffd9a0;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 176, 60, .5), transparent 55%),
+    repeating-linear-gradient(45deg, #5c1d2e 0 9px, #71253a 9px 18px);
+  animation: deal-in .45s ease backwards;
+}
+.enemy-card-back:first-child { margin-left: 0; }
+.mini-card { width: 72px; height: 94px; padding: 4px 3px; border-width: 2px; border-radius: 10px; }
+.mini-card .suit-glyph { font-size: 27px; }
+.mini-card .card-name { font-size: 11px; min-height: 25px; }
+.mini-card .card-power { font-size: 21px; }
+.mini-card .card-text { display: none; }
+.mini-card .cost-badge { width: 25px; height: 25px; font-size: 15px; top: 3px; left: 3px; }
+.played-chip {
+  display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 14px;
+  border: 2px solid rgba(255,248,220,.8); border-radius: 999px; padding: 5px 13px;
+  box-shadow: 0 5px 14px rgba(0,0,0,.45); animation: chip-pop .3s ease;
+}
+@keyframes chip-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.reward-card { width: 158px; height: 224px; cursor: pointer; transition: transform .16s ease, filter .16s ease; }
+.reward-card:hover { transform: translateY(-14px) scale(1.05); filter: brightness(1.15); }

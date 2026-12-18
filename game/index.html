@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism Tide Duels — a card game of four tides</title>
+<link rel="stylesheet" href="styles/table-layout.css">
+<link rel="stylesheet" href="styles/card-faces.css">
+<link rel="stylesheet" href="styles/overlays-and-effects.css">
+</head>
+<body>
+<main id="app" aria-label="Prism Tide Duels game table">
+  <header id="top-bar">
+    <div id="brand-mark"><span class="brand-prism"></span><strong>PRISM TIDE DUELS</strong></div>
+    <div id="round-banner">Round 1 of 3</div>
+    <div id="score-banner">Score 0</div>
+    <div id="seed-banner">Seed 7</div>
+    <button id="help-button" type="button">? Help (H)</button>
+    <button id="mute-button" type="button">Sound on (M)</button>
+  </header>
+
+  <section id="enemy-zone" aria-label="Opponent">
+    <div id="enemy-portrait" class="portrait enemy-portrait">
+      <div class="portrait-face" id="enemy-face">◐</div>
+      <div class="portrait-name" id="enemy-name">Mira of the Shallows</div>
+      <div class="life-row"><span class="heart">♥</span><strong id="enemy-life">26</strong><span class="life-max" id="enemy-life-max">/ 26</span></div>
+      <div class="life-bar"><div id="enemy-life-fill"></div></div>
+      <div class="status-row" id="enemy-status"></div>
+    </div>
+    <div id="enemy-hand" aria-label="Opponent hand"></div>
+    <div id="intent-panel" aria-label="Opponent intent">
+      <div class="intent-title">⚠ ENEMY INTENT</div>
+      <div id="intent-card-slot"></div>
+      <div id="intent-text">Planning…</div>
+    </div>
+  </section>
+
+  <section id="arena-zone" aria-label="Arena">
+    <div id="combo-meter">
+      <div class="combo-label">TIDE COMBO</div>
+      <div id="combo-pips"></div>
+      <div id="combo-text">Chain one tide for +2 power</div>
+    </div>
+    <div id="arena-center">
+      <div id="turn-banner">Your turn</div>
+      <div id="message-line">Play cards, then end your turn.</div>
+      <div id="played-row"></div>
+    </div>
+    <div id="deck-panel">
+      <div class="deck-stack" id="draw-pile"><span id="draw-count">20</span><small>DECK</small></div>
+      <div class="deck-stack discard-stack" id="discard-pile"><span id="discard-count">0</span><small>SPENT</small></div>
+    </div>
+  </section>
+
+  <section id="player-zone" aria-label="Your hand">
+    <div id="player-portrait" class="portrait player-portrait">
+      <div class="portrait-face">✦</div>
+      <div class="portrait-name">You, Tidecaller</div>
+      <div class="life-row"><span class="heart">♥</span><strong id="player-life">46</strong><span class="life-max">/ 46</span></div>
+      <div class="life-bar"><div id="player-life-fill"></div></div>
+      <div class="status-row" id="player-status"></div>
+      <div id="energy-row"><span class="energy-label">ENERGY</span><span id="energy-pips"></span><strong id="energy-text">3 / 3</strong></div>
+    </div>
+    <div id="player-hand" aria-label="Your hand"></div>
+    <div id="turn-controls">
+      <button id="end-turn-button" type="button">END TURN<br><small>Space</small></button>
+      <div id="controls-hint">Click a card or press 1–7<br>Same tide in a row = combo</div>
+    </div>
+  </section>
+
+  <div id="float-layer" aria-hidden="true"></div>
+  <div id="overlay-root"></div>
+</main>
+<script type="module" src="src/main-game.js"></script>
+</body>
+</html>
